@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>MacBook screen</title>
+<style>
+  :root { --p: 0 }
+  * { box-sizing: border-box; margin: 0 }
+  body { width: 1512px; height: 982px; overflow: hidden; font-family: -apple-system, system-ui; -webkit-font-smoothing: antialiased }
+  #desk { position: absolute; inset: 0; background: radial-gradient(120% 130% at 78% 8%, #fbe9df 0%, #f2c8b6 34%, #dd8b76 66%, #b94a3c 100%) }
+  #night { position: absolute; inset: 0; background: radial-gradient(120% 130% at 78% 8%, #5a1511 0%, #300b0b 38%, #140809 70%, #070607 100%) }
+  #menu { position: absolute; inset: 0 0 auto; height: 37px; display: flex; align-items: center; gap: 22px; padding: 0 24px; font-size: 15px; color: #1c1210; font-weight: 500 }
+  #menu b { font-weight: 700 }
+  #menu span:last-child { margin-left: auto }
+  .window { position: absolute; border-radius: 14px; overflow: hidden; background: #fffdfb; box-shadow: 0 0 0 1px #0002, 0 30px 70px #3a0d0640 }
+  .bar { height: 42px; display: flex; align-items: center; justify-content: center; position: relative; font-size: 15px; font-weight: 600; color: #4d4541; background: #f1eae5; border-bottom: 1px solid #0000000f }
+  .bar i { position: absolute; left: 18px; width: 13px; height: 13px; border-radius: 50%; background: #ff5f57; box-shadow: 21px 0 #febc2e, 42px 0 #28c840 }
+  .dark .window { background: #121113; box-shadow: 0 0 0 1px #ffffff26, 0 30px 70px #000a }
+  .dark .bar { background: #1d1b1d; color: #a59e9b; border-color: #ffffff12 }
+  .dark #menu { color: #f6ece8 }
+  #terminal { font-family: "SF Mono", ui-monospace, Menlo, monospace; font-weight: 600; color: #120e0d }
+  .dark #terminal { color: #efe9e6 }
+  #terminal .body { padding: 26px 30px; line-height: 1.5 }
+  #terminal p { white-space: pre-wrap }
+  .dim { color: #6d625d } .red { color: #d3261d } .green { color: #0c7538 }
+  .dark .dim { color: #8d8582 } .dark .red { color: #ff6054 } .dark .green { color: #5dd08c }
+  .agent img { width: 1.05em; height: 1.05em; vertical-align: -.16em }
+  .cursor { display: inline-block; width: .58em; height: 1.12em; vertical-align: -.2em; background: #d3261d }
+  .dark .cursor { background: #ff6054 }
+  .page { position: absolute; inset: 0; background: #dedbd7; overflow: hidden; color: #1b1412 }
+  .page .photo { position: absolute; inset: 0; background: url(photo-light.jpg) 72% 50% / cover }
+  .page.night { background: #0a090b; color: #f7efec }
+  .page.night .photo { background-image: url(photo-dark.jpg) }
+  .page nav { position: absolute; left: 5.2%; right: 5.2%; top: 5.4%; display: flex; gap: 2.6em; font-size: 1.35em; font-weight: 500; align-items: center }
+  .page nav b { font-weight: 700; margin-right: auto; display: flex; gap: .5em; align-items: center }
+  .page nav b::before { content: ""; width: .72em; height: .72em; border-radius: 50%; background: #c8170f }
+  .page h1 { position: absolute; left: 5%; top: 22%; font-size: 8.6em; line-height: .92; letter-spacing: -.045em; font-weight: 700 }
+  .page h2 { position: absolute; left: 5.3%; top: 58.5%; font-size: 2.15em; line-height: 1.2; font-weight: 500; letter-spacing: -.015em }
+  .page a { position: absolute; left: 5.3%; top: 75%; font-size: 1.45em; font-weight: 600; background: #c8170f; color: #fff; padding: .75em 1.35em; border-radius: 3em }
+  .stage { position: absolute; left: 0; right: 0; bottom: 0; top: 42px; overflow: hidden }
+  .option { position: absolute; border-radius: 16px; overflow: hidden; box-shadow: 0 24px 60px #3a0d0650 }
+  .ring { position: absolute; border-radius: 22px; border: 5px solid #d3261d }
+  .label { position: absolute; display: flex; align-items: center; gap: 20px; font-size: 42px; font-weight: 600; letter-spacing: -.02em; color: #2a100b }
+  .label b { width: 68px; height: 68px; border-radius: 17px; background: #1d1b1a; color: #f3ead9; display: grid; place-items: center; font: 700 40px Futura, sans-serif; box-shadow: inset 0 2px 0 #ffffff30, 0 6px 0 #0a0909, 0 12px 20px #0005 }
+  #ask { position: absolute; left: 0; right: 0; top: 104px; text-align: center; font-size: 46px; font-weight: 650; letter-spacing: -.03em; color: #2a100b }
+</style>
+<body>
+<div id="desk"></div><div id="night"></div>
+<div id="menu"><b></b><b id="app">Terminal</b><span>File</span><span>Edit</span><span>View</span><span>Window</span><span>9:41</span></div>
+<div id="terminal" class="window"><div class="bar"><i></i>red-phone — claude</div><div class="body"></div></div>
+<div id="browser" class="window"><div class="bar"><i></i>localhost:3000</div><div class="stage"></div></div>
+<div id="ask">Which theme would you prefer?</div>
+<div id="one" class="option"></div><div id="two" class="option"></div>
+<div id="ring" class="ring"></div>
+<div id="l1" class="label"><b>1</b>Light</div><div id="l2" class="label"><b>2</b>Dark</div>
+<script>
+const $ = id => document.getElementById(id)
+const clamp = v => Math.min(1, Math.max(0, v))
+const out = v => 1 - (1 - clamp(v)) ** 4
+const both = v => { v = clamp(v); return v * v * v * (v * (6 * v - 15) + 10) }
+const lerp = (a, b, t) => a + (b - a) * t
+const PROMPT = 'Hey Claude, build me a landing page for Red Phone.'
+
+// `built` goes from 0 to 5. Each unit brings in one part of the page.
+function page(night, width, built = 5) {
+  const part = i => { const t = out(built - i); return `opacity:${t};transform:translateY(${(1 - t) * 1.6}em)` }
+  return `<div class="page ${night ? 'night' : ''}" style="font-size:${width / 1000 * 10}px">
+    <div class="photo" style="opacity:${out(built - 2)};transform:scale(${1.05 - .05 * out((built - 2) / 2)})"></div>
+    <nav style="${part(0)}"><b>Red Phone</b><span>Hardware</span><span>Software</span><span>GitHub</span></nav>
+    <h1 style="${part(1)}">Red<br>Phone</h1>
+    <h2 style="${part(3)}">Give your AI<br>a phone number.</h2>
+    <a style="${part(4)}">Build your own</a></div>`
+}
+function box(id, x, y, w, h) { Object.assign($(id).style, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px' }) }
+function show(id, opacity) { $(id).style.opacity = opacity; $(id).style.visibility = opacity > 0 ? 'visible' : 'hidden' }
+
+window.render = (t, time, words) => {
+  const E = time.events
+  const choosing = t >= time.shots['12-earpiece'][0] && t < time.shots['15-dark'][0]
+  const night = t >= time.shots['15-dark'][0]
+  document.body.className = night ? 'dark' : ''
+  show('night', night ? 1 : 0)
+  for (const id of ['ask', 'one', 'two', 'ring', 'l1', 'l2']) show(id, 0)
+  const open = out((t - E.terminal) / .6), split = both((t - E.split) / .8)
+  $('app').textContent = split > .5 ? 'Claude' : 'Terminal'
+  if (choosing) {
+    show('terminal', 0); show('browser', 0)
+    const said = i => E.question + words.question.words[i].start
+    show('ask', 1); show('one', 1); show('two', 1); show('l1', 1); show('l2', 1)
+    const w = 672, h = 408, y = 220
+    box('one', 56, y, w, h); box('two', 784, y, w, h)
+    $('one').innerHTML = page(false, w); $('two').innerHTML = page(true, w)
+    box('l1', 62, 690, 400, 76); box('l2', 790, 690, 400, 76)
+    // The ring follows the two spoken numbers.
+    const first = out((t - said(6) + .08) / .3), move = both((t - said(9) + .2) / .45)
+    show('ring', first)
+    box('ring', lerp(56, 784, move) - 12, y - 12, w + 24, h + 24)
+    return
+  }
+  if (night) {
+    // The dark preview grows from its place in the pair into a full window.
+    const g = both((t - E.open) / 1.1)
+    show('terminal', 0); show('browser', 1)
+    box('browser', lerp(784, 34, g), lerp(178, 56, g), lerp(672, 1444, g), lerp(450, 896, g))
+    $('browser').querySelector('.stage').innerHTML = page(true, lerp(672, 1444, g))
+    show('one', 1 - out((t - E.open) / .6)); box('one', 56, 220, 672, 408); $('one').innerHTML = page(false, 672)
+    return
+  }
+  show('terminal', open); show('browser', split)
+  $('terminal').style.transform = `scale(${.96 + .04 * open})`
+  box('terminal', lerp(150, 34, split), lerp(170, 160, split), lerp(1212, 540, split), lerp(620, 640, split))
+  $('terminal').querySelector('.body').style.fontSize = lerp(33, 23, split) + 'px'
+  const typed = PROMPT.slice(0, Math.round(PROMPT.length * clamp((t - E.prompt) / .95)))
+  const log = [
+    [.1, '<span class="dim">• Thinking</span>'], [.55, '<span class="green">+</span> index.html <span class="dim">+86</span>'],
+    [1.05, '<span class="green">+</span> styles.css <span class="dim">+142</span>'], [1.5, '<span class="green">+</span> phone.jpg'],
+    [2.0, '<span class="green">+</span> hero.tsx <span class="dim">+64</span>'], [2.5, '<span class="green">✓</span> Preview is live'],
+  ].filter(([at]) => t >= E.split + at).map(([, line]) => `<p>${line}</p>`).join('')
+  const blink = Math.floor((t - E.waiting) / .42) % 2 === 0
+  $('terminal').querySelector('.body').innerHTML = `<p class="agent"><img src="logos/claude.svg" alt=""> Claude Code</p><br>
+    <p><span class="red">›</span> ${typed}${t < E.split ? '<span class="cursor"></span>' : ''}</p><br>${log}` +
+    (t >= E.waiting ? `<br><p><b>Waiting for your input…</b> <span class="cursor" style="opacity:${blink ? 1 : 0}"></span></p>` : '')
+  box('browser', lerp(1530, 600, split), 160, 878, 640)
+  $('browser').querySelector('.stage').innerHTML = page(false, 878, clamp((t - E.split - .55) / 2.4) * 5)
+}
+</script>
