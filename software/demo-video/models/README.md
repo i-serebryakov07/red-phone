@@ -22,6 +22,9 @@ node edit.mjs
 The last command writes `renders/red-phone.mp4` at 1920 × 1080 and 24 fps.
 
 Git excludes `renders/`. The [main README](../../../README.md) uses a smaller copy, [red-phone.mp4](../../../docs/media/red-phone.mp4).
+The README player uses an upload of this copy in [issue 1](https://github.com/i-serebryakov07/red-phone/issues/1).
+After you change the film, attach the new file to an issue and replace the video link in the README.
+GitHub accepts videos up to 10 MB on a free plan.
 To update this copy after a new render, run:
 
 ```sh

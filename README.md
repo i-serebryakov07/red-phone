@@ -3,9 +3,9 @@
 **Give your AI a phone number.** RedPhone connects Claude Code and Codex to a real desk phone.
 Pick up the handset, say a task and hang up. When the agent needs a decision, the phone rings.
 
-[![Watch the Red Phone demo film](docs/media/red-phone-poster.jpg)](docs/media/red-phone.mp4)
+https://github.com/user-attachments/assets/667b93be-1915-4c83-838a-60f56eed0c64
 
-Select the picture to watch the demo film with sound (50 seconds).
+The demo film is 50 seconds long and has sound. If the player does not show, open the [video file](docs/media/red-phone.mp4).
 
 ## What it does
 
