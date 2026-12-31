@@ -1,0 +1,40 @@
+[project]
+name = "redphone"
+version = "0.1.0"
+description = "A local virtual telephone for coding agents"
+license = "MIT"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "anyio>=4,<5",
+    "bleak>=3,<4",
+    "fastapi>=0.115,<1",
+    "httpx>=0.28,<1",
+    "numpy>=2,<3",
+    "pyserial>=3.5,<4",
+    "uvicorn[standard]>=0.34,<1",
+    "websockets>=15,<18",
+]
+
+[project.optional-dependencies]
+speech = [
+    "huggingface-hub>=0.30,<2",
+    "imageio-ffmpeg>=0.6,<1",
+    "mlx-audio>=0.6.12,<0.7",
+    "mlx-whisper>=0.4.3,<1",
+    "soundfile>=0.13,<1",
+    "supertonic>=1.3.1,<2",
+    "tinyasr>=0.2,<0.3",
+]
+
+[dependency-groups]
+dev = ["pytest>=8,<10"]
+
+[project.scripts]
+redphone = "redphone.cli:main"
+
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[tool.uv]
+environments = ["sys_platform == 'darwin' and platform_machine == 'arm64'"]

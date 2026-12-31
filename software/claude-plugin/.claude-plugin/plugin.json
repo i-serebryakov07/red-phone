@@ -1,0 +1,6 @@
+{
+  "name": "redphone",
+  "description": "Connect Claude Code sessions to the RedPhone Bridge on this Mac",
+  "version": "0.1.0",
+  "license": "MIT"
+}
